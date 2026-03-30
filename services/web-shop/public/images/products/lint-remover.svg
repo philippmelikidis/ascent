@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533" fill="none">
+  <rect width="400" height="533" fill="#f5f5f4"/>
+  <!-- Metal Lint Remover - Premium tool -->
+  <g transform="translate(130, 60)">
+    <!-- Handle -->
+    <rect x="45" y="200" width="50" height="260" rx="8" fill="#c0bdb8" stroke="#a8a5a0" stroke-width="1.5"/>
+    <!-- Handle grip lines -->
+    <line x1="55" y1="240" x2="85" y2="240" stroke="#b0ada8" stroke-width="0.6"/>
+    <line x1="55" y1="260" x2="85" y2="260" stroke="#b0ada8" stroke-width="0.6"/>
+    <line x1="55" y1="280" x2="85" y2="280" stroke="#b0ada8" stroke-width="0.6"/>
+    <line x1="55" y1="300" x2="85" y2="300" stroke="#b0ada8" stroke-width="0.6"/>
+    <line x1="55" y1="320" x2="85" y2="320" stroke="#b0ada8" stroke-width="0.6"/>
+    <line x1="55" y1="340" x2="85" y2="340" stroke="#b0ada8" stroke-width="0.6"/>
+    <line x1="55" y1="360" x2="85" y2="360" stroke="#b0ada8" stroke-width="0.6"/>
+    <line x1="55" y1="380" x2="85" y2="380" stroke="#b0ada8" stroke-width="0.6"/>
+    <!-- Head -->
+    <rect x="20" y="0" width="100" height="200" rx="12" fill="#d5d2cd" stroke="#a8a5a0" stroke-width="1.5"/>
+    <!-- Metal mesh pattern -->
+    <rect x="30" y="15" width="80" height="170" rx="6" fill="#c8c5c0" stroke="#b5b2ad" stroke-width="0.8"/>
+    <!-- Mesh dots -->
+    <g fill="#bab7b2">
+      <circle cx="50" cy="40" r="2"/><circle cx="70" cy="40" r="2"/><circle cx="90" cy="40" r="2"/>
+      <circle cx="50" cy="60" r="2"/><circle cx="70" cy="60" r="2"/><circle cx="90" cy="60" r="2"/>
+      <circle cx="50" cy="80" r="2"/><circle cx="70" cy="80" r="2"/><circle cx="90" cy="80" r="2"/>
+      <circle cx="50" cy="100" r="2"/><circle cx="70" cy="100" r="2"/><circle cx="90" cy="100" r="2"/>
+      <circle cx="50" cy="120" r="2"/><circle cx="70" cy="120" r="2"/><circle cx="90" cy="120" r="2"/>
+      <circle cx="50" cy="140" r="2"/><circle cx="70" cy="140" r="2"/><circle cx="90" cy="140" r="2"/>
+      <circle cx="50" cy="160" r="2"/><circle cx="70" cy="160" r="2"/><circle cx="90" cy="160" r="2"/>
+    </g>
+    <!-- ASCENT branding on handle -->
+    <text x="70" y="430" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="5" letter-spacing="2" fill="#999" transform="rotate(-90, 70, 430)">ASCENT</text>
+  </g>
+</svg>

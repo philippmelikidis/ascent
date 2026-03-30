@@ -1,0 +1,11 @@
+node_modules
+dist
+
+# Sensitive files
+.env
+.env.*
+!.env.example
+
+# Tooling
+.claude
+.gemini

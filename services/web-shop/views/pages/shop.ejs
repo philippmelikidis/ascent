@@ -1,0 +1,72 @@
+<section class="section">
+    <div class="container">
+        <div class="shop-header">
+            <h1 class="page-title">Shop</h1>
+            <div class="shop-callouts">
+                <a href="/shop?category=care" class="shop-callout">
+                    <span class="shop-callout-label">Care Products</span>
+                    <strong>Fabric refresh, detergent, lint remover, and finishing tools.</strong>
+                </a>
+                <a href="/ai-outfit-designer" class="shop-callout">
+                    <span class="shop-callout-label">AI Outfit Designer</span>
+                    <strong>Generate a minimalist direction before you build a configured piece.</strong>
+                </a>
+            </div>
+
+            <form class="shop-filters" action="/shop" method="GET">
+                <div class="search-field">
+                    <input type="text" name="search" placeholder="Search pieces..."
+                        value="<%= typeof currentSearch !== 'undefined' ? currentSearch : '' %>"
+                        aria-label="Search products">
+                </div>
+
+                <div class="category-filter">
+                    <select name="category" aria-label="Filter by category" onchange="this.form.submit()">
+                        <option value="">All categories</option>
+                        <% if (typeof categories !=='undefined' ) { %>
+                            <% categories.forEach(function(cat) { %>
+                                <option value="<%= cat %>" <%=(typeof currentCategory !=='undefined' &&
+                                    currentCategory===cat) ? 'selected' : '' %>><%= cat.charAt(0).toUpperCase() +
+                                        cat.slice(1) %>
+                                </option>
+                                <% }); %>
+                                    <% } %>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-small">Search</button>
+            </form>
+        </div>
+
+        <% if (products && products.length> 0) { %>
+            <div class="product-grid">
+                <% products.forEach(function(product) { %>
+                    <a href="/product/<%= product.id %>" class="product-card">
+                        <div class="product-card-image">
+                            <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+                        </div>
+                        <div class="product-card-info">
+                            <% if (product.configuratorOptions) { %>
+                                <p class="product-card-tag">Customizable</p>
+                                <% } %>
+                            <h3 class="product-card-name">
+                                <%= product.name %>
+                            </h3>
+                            <p class="product-card-category">
+                                <%= product.category %>
+                            </p>
+                            <p class="product-card-price">&euro;<%= product.price %>
+                            </p>
+                        </div>
+                    </a>
+                    <% }); %>
+            </div>
+            <% } else { %>
+                <div class="empty-state">
+                    <p>No pieces found<%= (typeof currentSearch !=='undefined' && currentSearch) ? ' for "' +
+                            currentSearch + '"' : '' %>.</p>
+                    <a href="/shop" class="btn btn-secondary">View all</a>
+                </div>
+                <% } %>
+    </div>
+</section>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533" fill="none">
+  <rect width="400" height="533" fill="#f5f5f4"/>
+  <!-- Pleated Midi Skirt - Warm Taupe -->
+  <g transform="translate(65, 40)">
+    <!-- Waistband -->
+    <rect x="30" y="0" width="210" height="22" rx="2" fill="#a09080" stroke="#887868" stroke-width="1.5"/>
+    <!-- Skirt body -->
+    <path d="M30 22 L-5 460 L275 460 L240 22 Z" fill="#b8a898" stroke="#a09080" stroke-width="1.5"/>
+    <!-- Pleats -->
+    <line x1="55" y1="22" x2="30" y2="460" stroke="#a89888" stroke-width="0.8"/>
+    <line x1="80" y1="22" x2="65" y2="460" stroke="#c0b0a0" stroke-width="0.5"/>
+    <line x1="105" y1="22" x2="100" y2="460" stroke="#a89888" stroke-width="0.8"/>
+    <line x1="130" y1="22" x2="135" y2="460" stroke="#c0b0a0" stroke-width="0.5"/>
+    <line x1="155" y1="22" x2="170" y2="460" stroke="#a89888" stroke-width="0.8"/>
+    <line x1="180" y1="22" x2="200" y2="460" stroke="#c0b0a0" stroke-width="0.5"/>
+    <line x1="205" y1="22" x2="235" y2="460" stroke="#a89888" stroke-width="0.8"/>
+    <!-- Pleat shadows for depth -->
+    <path d="M55 22 L30 460 L65 460 L80 22 Z" fill="#b0a090" opacity="0.3"/>
+    <path d="M105 22 L100 460 L135 460 L130 22 Z" fill="#b0a090" opacity="0.3"/>
+    <path d="M155 22 L170 460 L200 460 L180 22 Z" fill="#b0a090" opacity="0.3"/>
+    <!-- Hem line -->
+    <line x1="-5" y1="455" x2="275" y2="455" stroke="#a09080" stroke-width="0.6"/>
+    <!-- Waist button -->
+    <circle cx="135" cy="11" r="3.5" fill="none" stroke="#887868" stroke-width="1"/>
+  </g>
+</svg>

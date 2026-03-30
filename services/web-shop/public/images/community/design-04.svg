@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Transit Layering Study</title>
+  <desc id="desc">Community concept focused on oversized layered outerwear.</desc>
+  <rect width="960" height="1280" fill="#f3f0ea"/>
+  <rect x="102" y="102" width="756" height="1076" rx="28" fill="#fbfaf6" stroke="#ddd8cc"/>
+  <circle cx="480" cy="218" r="94" fill="#d1c8bc"/>
+  <path d="M294 412c40-100 122-158 186-158s146 58 186 158l58 432c10 76-46 140-124 140H360c-78 0-134-64-124-140l58-432Z" fill="#24262a"/>
+  <path d="M286 486 170 736M674 486 790 736" stroke="#24262a" stroke-width="28" stroke-linecap="round"/>
+  <path d="M352 476c30 30 72 48 128 48s98-18 128-48" fill="none" stroke="#6f7682" stroke-width="10" stroke-linecap="round"/>
+  <rect x="402" y="634" width="156" height="198" rx="22" fill="#d5cfc5"/>
+</svg>

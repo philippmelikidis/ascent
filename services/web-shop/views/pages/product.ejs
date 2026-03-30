@@ -1,0 +1,138 @@
+<section class="section">
+    <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/shop">Shop</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>
+                <%= product.name %>
+            </span>
+        </nav>
+
+        <div class="product-detail">
+            <div class="product-detail-image">
+                <% if (product.configuratorOptions) { %>
+                    <div class="configurator-stage" data-configurator-root>
+                        <div class="configurator-garment" data-configurator-garment
+                            style="--config-color: <%= product.configuratorOptions.colors[0].swatch || '#1e1e1e' %>;">
+                            <div class="configurator-graphic graphic-<%= product.configuratorOptions.graphics[0].value %>"
+                                data-configurator-graphic></div>
+                            <div class="configurator-text placement-<%= product.configuratorOptions.textPlacements[0].value %>"
+                                data-configurator-text><%= product.configuratorOptions.previewText %></div>
+                        </div>
+                        <div class="configurator-summary">
+                            <span data-configurator-color-label><%= product.configuratorOptions.colors[0].label %></span>
+                            <span data-configurator-graphic-label><%= product.configuratorOptions.graphics[0].label %></span>
+                            <span data-configurator-placement-label><%= product.configuratorOptions.textPlacements[0].label %></span>
+                        </div>
+                    </div>
+                    <% } else { %>
+                        <img src="<%= product.image %>" alt="<%= product.name %>" class="product-detail-img">
+                        <% } %>
+            </div>
+
+            <div class="product-detail-info">
+                <p class="product-detail-category">
+                    <%= product.category %>
+                </p>
+                <% if (product.configuratorOptions) { %>
+                    <p class="product-card-tag product-detail-tag">Studio configurator</p>
+                    <% } %>
+                <h1 class="product-detail-name">
+                    <%= product.name %>
+                </h1>
+                <p class="product-detail-price">&euro;<%= product.price %>
+                </p>
+
+                <p class="product-detail-description">
+                    <%= product.description %>
+                </p>
+
+                <form action="/product/<%= product.id %>/add-to-cart" method="POST" class="add-to-cart-form"
+                    data-configurator-form>
+                    <% if (product.configuratorOptions) { %>
+                        <div class="form-group">
+                            <label>Color</label>
+                            <div class="color-options">
+                                <% product.configuratorOptions.colors.forEach(function(color, index) { %>
+                                    <label class="color-option">
+                                        <input type="radio" name="color" value="<%= color.value %>"
+                                            data-configurator-control="color" data-label="<%= color.label %>"
+                                            data-swatch="<%= color.swatch || '#e0e0e0' %>" <%=index===0 ? 'checked' : ''
+                                            %>>
+                                        <span class="color-option-swatch" style="--swatch:<%= color.swatch || '#e0e0e0' %>"></span>
+                                        <em><%= color.label %></em>
+                                    </label>
+                                    <% }); %>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Graphic / Print</label>
+                            <div class="choice-grid">
+                                <% product.configuratorOptions.graphics.forEach(function(graphic, index) { %>
+                                    <label class="choice-chip">
+                                        <input type="radio" name="graphic" value="<%= graphic.value %>"
+                                            data-configurator-control="graphic" data-label="<%= graphic.label %>" <%=index===0
+                                            ? 'checked' : '' %>>
+                                        <span><%= graphic.label %></span>
+                                    </label>
+                                    <% }); %>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Text placement</label>
+                            <div class="choice-grid">
+                                <% product.configuratorOptions.textPlacements.forEach(function(placement, index) { %>
+                                    <label class="choice-chip">
+                                        <input type="radio" name="textPlacement" value="<%= placement.value %>"
+                                            data-configurator-control="textPlacement" data-label="<%= placement.label %>" <%=
+                                            index===0 ? 'checked' : '' %>>
+                                        <span><%= placement.label %></span>
+                                    </label>
+                                    <% }); %>
+                            </div>
+                        </div>
+                        <% } %>
+
+                    <div class="form-group">
+                        <label for="size">Size</label>
+                        <div class="size-options">
+                            <% product.sizes.forEach(function(size, index) { %>
+                                <label class="size-option">
+                                    <input type="radio" name="size" value="<%= size %>" <%=index===0 ? 'checked' : ''
+                                        %>>
+                                    <span>
+                                        <%= size %>
+                                    </span>
+                                </label>
+                                <% }); %>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <select name="quantity" id="quantity">
+                            <% for (var i=1; i <=5; i++) { %>
+                                <option value="<%= i %>">
+                                    <%= i %>
+                                </option>
+                                <% } %>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Add to cart</button>
+                </form>
+
+                <% if (product.details) { %>
+                    <div class="product-detail-meta">
+                        <h3>Details</h3>
+                        <p>
+                            <%= product.details %>
+                        </p>
+                    </div>
+                    <% } %>
+            </div>
+        </div>
+    </div>
+</section>

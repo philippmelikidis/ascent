@@ -1,0 +1,124 @@
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">ascent</h1>
+        <p class="hero-subtitle">Contemporary fashion studio</p>
+        <div class="hero-actions">
+            <a href="/shop" class="btn btn-primary">Explore the collection</a>
+            <a href="/ai-outfit-designer" class="btn btn-secondary">Try the AI designer</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="intro-block">
+            <p class="intro-text">
+                Rooted in restraint and driven by intention, ascent creates garments that speak through
+                cut, fabric, and proportion. Each piece is designed to exist beyond seasons — minimal
+                in form, considered in detail.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-tight-top">
+    <div class="container">
+        <div class="feature-grid">
+            <a href="/shop" class="feature-card">
+                <span class="feature-card-label">Configurator</span>
+                <h2>Customize hoodies and pullovers with premium color, print, and placement options.</h2>
+            </a>
+            <a href="/shop?category=care" class="feature-card">
+                <span class="feature-card-label">Garment Care</span>
+                <h2>Shop a concise edit of fabric spray, detergent, foam, and finishing tools.</h2>
+            </a>
+            <a href="/impressions" class="feature-card">
+                <span class="feature-card-label">Impressions</span>
+                <h2>See production references, studio notes, and fashion process films in one place.</h2>
+            </a>
+            <a href="/community" class="feature-card">
+                <span class="feature-card-label">Community</span>
+                <h2>Browse user-created concepts and silhouettes shared through the ASCENT studio lens.</h2>
+            </a>
+        </div>
+    </div>
+</section>
+
+<% if (customizable && customizable.length> 0) { %>
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Configurable studio pieces</h2>
+            <div class="product-grid">
+                <% customizable.forEach(function(product) { %>
+                    <a href="/product/<%= product.id %>" class="product-card">
+                        <div class="product-card-image">
+                            <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+                        </div>
+                        <div class="product-card-info">
+                            <p class="product-card-tag">Customizable</p>
+                            <h3 class="product-card-name">
+                                <%= product.name %>
+                            </h3>
+                            <p class="product-card-price">&euro;<%= product.price %></p>
+                        </div>
+                    </a>
+                    <% }); %>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
+<% if (featured && featured.length> 0) { %>
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Selected pieces</h2>
+
+            <div class="product-grid">
+                <% featured.forEach(function(product) { %>
+                    <a href="/product/<%= product.id %>" class="product-card">
+                        <div class="product-card-image">
+                            <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+                        </div>
+                        <div class="product-card-info">
+                            <h3 class="product-card-name">
+                                <%= product.name %>
+                            </h3>
+                            <p class="product-card-price">&euro;<%= product.price %>
+                            </p>
+                        </div>
+                    </a>
+                    <% }); %>
+            </div>
+
+            <div class="cta-center">
+                <a href="/shop" class="btn btn-secondary">View all pieces</a>
+            </div>
+        </div>
+    </section>
+    <% } %>
+
+        <% if (careHighlights && careHighlights.length> 0) { %>
+            <section class="section">
+                <div class="container">
+                    <h2 class="section-title">Garment care</h2>
+                    <div class="product-grid">
+                        <% careHighlights.forEach(function(product) { %>
+                            <a href="/product/<%= product.id %>" class="product-card">
+                                <div class="product-card-image">
+                                    <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+                                </div>
+                                <div class="product-card-info">
+                                    <p class="product-card-category">
+                                        <%= product.category %>
+                                    </p>
+                                    <h3 class="product-card-name">
+                                        <%= product.name %>
+                                    </h3>
+                                    <p class="product-card-price">&euro;<%= product.price %></p>
+                                </div>
+                            </a>
+                            <% }); %>
+                    </div>
+                </div>
+            </section>
+            <% } %>

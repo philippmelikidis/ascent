@@ -1,0 +1,100 @@
+<section class="section">
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+
+        <% if (submitted && order) { %>
+            <div class="checkout-success">
+                <p class="section-title">Order Confirmed</p>
+                <h2>Your order has been placed.</h2>
+                <p>Reference <strong><%= order.number %></strong> for <%= order.itemCount %> item<%= order.itemCount === 1 ? '' : 's' %>.</p>
+                <div class="checkout-confirmation-grid">
+                    <div>
+                        <h3>Shipping to</h3>
+                        <p><%= order.address.fullName %></p>
+                        <p><%= order.address.street %></p>
+                        <p><%= order.address.postalCode %> <%= order.address.city %></p>
+                        <p><%= order.address.country %></p>
+                    </div>
+                    <div>
+                        <h3>Total</h3>
+                        <p>&euro;<%= order.total.toFixed(2) %></p>
+                    </div>
+                </div>
+                <a href="/shop" class="btn btn-primary">Return to shop</a>
+            </div>
+            <% } else if (cart.itemCount === 0) { %>
+                <div class="empty-state">
+                    <p>Your cart is empty.</p>
+                    <a href="/shop" class="btn btn-secondary">Continue shopping</a>
+                </div>
+                <% } else { %>
+                    <div class="checkout-layout">
+                        <form action="/checkout" method="POST" class="checkout-form">
+                            <div class="form-group<%= errors.fullName ? ' has-error' : '' %>">
+                                <label for="fullName">Full name</label>
+                                <input type="text" id="fullName" name="fullName" value="<%= values.fullName || '' %>">
+                                <% if (errors.fullName) { %><span class="form-error"><%= errors.fullName %></span><% } %>
+                            </div>
+
+                            <div class="form-group<%= errors.email ? ' has-error' : '' %>">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" value="<%= values.email || '' %>">
+                                <% if (errors.email) { %><span class="form-error"><%= errors.email %></span><% } %>
+                            </div>
+
+                            <div class="form-group<%= errors.street ? ' has-error' : '' %>">
+                                <label for="street">Street address</label>
+                                <input type="text" id="street" name="street" value="<%= values.street || '' %>">
+                                <% if (errors.street) { %><span class="form-error"><%= errors.street %></span><% } %>
+                            </div>
+
+                            <div class="checkout-form-row">
+                                <div class="form-group<%= errors.city ? ' has-error' : '' %>">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" name="city" value="<%= values.city || '' %>">
+                                    <% if (errors.city) { %><span class="form-error"><%= errors.city %></span><% } %>
+                                </div>
+
+                                <div class="form-group<%= errors.postalCode ? ' has-error' : '' %>">
+                                    <label for="postalCode">Postal code</label>
+                                    <input type="text" id="postalCode" name="postalCode" value="<%= values.postalCode || '' %>">
+                                    <% if (errors.postalCode) { %><span class="form-error"><%= errors.postalCode %></span><% } %>
+                                </div>
+                            </div>
+
+                            <div class="form-group<%= errors.country ? ' has-error' : '' %>">
+                                <label for="country">Country</label>
+                                <input type="text" id="country" name="country" value="<%= values.country || '' %>">
+                                <% if (errors.country) { %><span class="form-error"><%= errors.country %></span><% } %>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Buy</button>
+                        </form>
+
+                        <aside class="cart-summary checkout-summary">
+                            <div class="cart-summary-row">
+                                <span>Items</span>
+                                <span><%= cart.itemCount %></span>
+                            </div>
+                            <% cart.items.forEach(function(item) { %>
+                                <div class="checkout-line-item">
+                                    <div>
+                                        <strong><%= item.name %></strong>
+                                        <p><%= item.size %> · Qty <%= item.quantity %></p>
+                                        <% if (item.configuration) { %>
+                                            <p><%= item.configuration.color.label %> / <%= item.configuration.graphic.label %></p>
+                                            <% } %>
+                                    </div>
+                                    <span>&euro;<%= (item.price * item.quantity).toFixed(2) %></span>
+                                </div>
+                                <% }); %>
+                            <hr>
+                            <div class="cart-summary-row cart-total">
+                                <span>Total</span>
+                                <span>&euro;<%= cart.subtotal.toFixed(2) %></span>
+                            </div>
+                        </aside>
+                    </div>
+                    <% } %>
+    </div>
+</section>

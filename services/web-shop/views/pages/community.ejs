@@ -1,0 +1,21 @@
+<section class="section">
+    <div class="container">
+        <div class="page-intro">
+            <p class="section-title">Community</p>
+            <h1 class="page-title">User-created fashion concepts collected in a shared monochrome gallery.</h1>
+            <p class="page-lead">Submissions are simulated for this project with curated seed concepts, each framed with image, title, and creator.</p>
+        </div>
+
+        <div class="community-grid">
+            <% designs.forEach(function(design) { %>
+                <article class="community-card">
+                    <img src="<%= design.image %>" alt="<%= design.alt %>" loading="lazy" width="960" height="1280">
+                    <div class="community-card-copy">
+                        <h2><%= design.title %></h2>
+                        <p>by <%= design.creator %></p>
+                    </div>
+                </article>
+                <% }); %>
+        </div>
+    </div>
+</section>

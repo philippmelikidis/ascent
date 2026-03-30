@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Production Floor</title>
+  <desc id="desc">Abstract fashion production floor with workstations.</desc>
+  <rect width="960" height="1280" fill="#f3f1eb"/>
+  <rect x="84" y="84" width="792" height="1112" rx="28" fill="#faf8f3" stroke="#ddd8cd"/>
+  <rect x="148" y="182" width="262" height="326" rx="18" fill="#1f2022"/>
+  <rect x="452" y="182" width="360" height="326" rx="18" fill="#d6cfc2"/>
+  <rect x="148" y="560" width="664" height="156" rx="18" fill="#ece8df"/>
+  <rect x="148" y="758" width="180" height="280" rx="18" fill="#d0c7ba"/>
+  <rect x="390" y="758" width="180" height="280" rx="18" fill="#232428"/>
+  <rect x="632" y="758" width="180" height="280" rx="18" fill="#bdb4a8"/>
+  <path d="M208 630h544" stroke="#1f2022" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="232" cy="318" r="58" fill="#efebe3"/>
+  <path d="M542 262h184M542 314h184M542 366h120" stroke="#242529" stroke-width="12" stroke-linecap="round"/>
+</svg>

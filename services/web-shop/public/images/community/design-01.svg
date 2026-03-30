@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Nocturne Utility Hoodie</title>
+  <desc id="desc">Community concept of a dark oversized hoodie with utility details.</desc>
+  <rect width="960" height="1280" fill="#efede8"/>
+  <rect x="108" y="108" width="744" height="1064" rx="28" fill="#f9f8f4" stroke="#ddd7cc"/>
+  <ellipse cx="480" cy="224" rx="114" ry="116" fill="#1e2023"/>
+  <path d="M310 430c46-96 112-150 170-150s124 54 170 150l46 388c8 72-44 134-116 134H380c-72 0-124-62-116-134l46-388Z" fill="#202226"/>
+  <path d="M280 498 186 728M680 498 774 728" stroke="#202226" stroke-width="26" stroke-linecap="round"/>
+  <rect x="362" y="620" width="236" height="122" rx="34" fill="#2f3238" stroke="#565b64"/>
+  <path d="M402 806h156" stroke="#7c828d" stroke-width="12" stroke-linecap="round"/>
+</svg>

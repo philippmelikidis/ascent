@@ -1,0 +1,51 @@
+<section class="section">
+    <div class="container">
+        <div class="page-intro">
+            <p class="section-title">Google Gemini</p>
+            <h1 class="page-title">AI Outfit Designer</h1>
+            <p class="page-lead">Describe a mood, silhouette, or garment direction and let Gemini return a concise studio-ready concept.</p>
+        </div>
+
+        <div class="ai-layout">
+            <form action="/ai-outfit-designer" method="POST" class="ai-form">
+                <div class="form-group<%= error ? ' has-error' : '' %>">
+                    <label for="prompt">Prompt</label>
+                    <textarea id="prompt" name="prompt" rows="5"
+                        placeholder="minimal black streetwear outfit"><%= prompt %></textarea>
+                    <% if (error) { %><span class="form-error"><%= error %></span><% } %>
+                </div>
+                <div class="prompt-list">
+                    <span>Try:</span>
+                    <p>"minimal luxury hoodie design"</p>
+                    <p>"futuristic oversized fashion"</p>
+                    <p>"monochrome travel capsule with soft tailoring"</p>
+                </div>
+                <button type="submit" class="btn btn-primary">Generate concept</button>
+            </form>
+
+            <div class="ai-result-card">
+                <% if (result) { %>
+                    <p class="section-title">Generated Concept</p>
+                    <h2><%= result.title %></h2>
+                    <p><%= result.description %></p>
+                    <div class="ai-result-block">
+                        <h3>Styling suggestions</h3>
+                        <ul class="ai-result-list">
+                            <% result.stylingSuggestions.forEach(function(suggestion) { %>
+                                <li><%= suggestion %></li>
+                                <% }); %>
+                        </ul>
+                    </div>
+                    <div class="ai-result-block">
+                        <h3>Graphic idea</h3>
+                        <p><%= result.graphicIdea %></p>
+                    </div>
+                    <% } else { %>
+                        <p class="section-title">Result</p>
+                        <h2>Awaiting prompt</h2>
+                        <p>The backend calls Google Gemini and returns a compact concept with description, styling, and a graphic direction.</p>
+                    <% } %>
+            </div>
+        </div>
+    </div>
+</section>

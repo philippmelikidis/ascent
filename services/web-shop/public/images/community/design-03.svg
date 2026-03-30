@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1280" role="img" aria-labelledby="title desc">
+  <title id="title">Contour Print Pullover</title>
+  <desc id="desc">Community pullover concept with contour line graphic.</desc>
+  <rect width="960" height="1280" fill="#f1eee8"/>
+  <rect x="108" y="108" width="744" height="1064" rx="28" fill="#faf8f3" stroke="#ddd8cd"/>
+  <circle cx="480" cy="218" r="92" fill="#222427"/>
+  <path d="M324 398c36-84 104-138 156-138s120 54 156 138l44 360c8 66-40 122-106 122H386c-66 0-114-56-106-122l44-360Z" fill="#c9c1b6"/>
+  <path d="M296 492 198 690M664 492 762 690" stroke="#c9c1b6" stroke-width="24" stroke-linecap="round"/>
+  <path d="M378 484c34-20 72-30 102-30s68 10 102 30M362 548c40-28 86-42 118-42s78 14 118 42M346 620c48-34 102-52 134-52s86 18 134 52" fill="none" stroke="#232427" stroke-width="10" stroke-linecap="round"/>
+</svg>

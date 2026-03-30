@@ -1,0 +1,43 @@
+<section class="section">
+    <div class="container">
+        <div class="page-intro">
+            <p class="section-title">Impressions</p>
+            <h1 class="page-title">Production references, studio moments, and moving-image process notes.</h1>
+            <p class="page-lead">A responsive gallery of fashion development imagery and curated process videos, kept spare and editorial.</p>
+        </div>
+
+        <div class="editorial-grid">
+            <% images.forEach(function(image) { %>
+                <figure class="editorial-card">
+                    <img src="<%= image.image %>" alt="<%= image.alt %>" loading="lazy" width="960" height="1280">
+                    <figcaption>
+                        <strong><%= image.title %></strong>
+                        <p><%= image.caption %></p>
+                    </figcaption>
+                </figure>
+                <% }); %>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Process Films</h2>
+        <div class="video-grid">
+            <% videos.forEach(function(video) { %>
+                <article class="video-card">
+                    <div class="video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/<%= video.embedId %>" title="<%= video.title %>"
+                            loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div>
+                    <div class="video-card-copy">
+                        <h3><%= video.title %></h3>
+                        <p><%= video.caption %></p>
+                    </div>
+                </article>
+                <% }); %>
+        </div>
+    </div>
+</section>

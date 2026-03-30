@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533" fill="none">
+  <rect width="400" height="533" fill="#f5f5f4"/>
+  <!-- Knit Turtleneck - Camel/Warm Brown -->
+  <g transform="translate(60, 35)">
+    <!-- Body -->
+    <path d="M60 50 L25 60 L-15 110 L-15 145 L25 125 L20 410 L260 410 L255 125 L285 145 L285 110 L250 60 L220 50 Z" fill="#b89878" stroke="#a08868" stroke-width="1.5"/>
+    <!-- Turtleneck -->
+    <path d="M60 50 L60 5 C60 -5 220 -5 220 5 L220 50" fill="#c0a080" stroke="#a08868" stroke-width="1.5"/>
+    <!-- Turtleneck fold -->
+    <path d="M60 28 C90 35 190 35 220 28" fill="none" stroke="#a89070" stroke-width="1"/>
+    <!-- Turtleneck ribbing lines -->
+    <line x1="80" y1="5" x2="80" y2="50" stroke="#b09070" stroke-width="0.4"/>
+    <line x1="100" y1="2" x2="100" y2="50" stroke="#b09070" stroke-width="0.4"/>
+    <line x1="120" y1="0" x2="120" y2="50" stroke="#b09070" stroke-width="0.4"/>
+    <line x1="140" y1="0" x2="140" y2="50" stroke="#b09070" stroke-width="0.4"/>
+    <line x1="160" y1="0" x2="160" y2="50" stroke="#b09070" stroke-width="0.4"/>
+    <line x1="180" y1="2" x2="180" y2="50" stroke="#b09070" stroke-width="0.4"/>
+    <line x1="200" y1="5" x2="200" y2="50" stroke="#b09070" stroke-width="0.4"/>
+    <!-- Knit texture - horizontal lines -->
+    <line x1="25" y1="100" x2="255" y2="100" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <line x1="20" y1="140" x2="260" y2="140" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <line x1="20" y1="180" x2="260" y2="180" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <line x1="20" y1="220" x2="260" y2="220" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <line x1="20" y1="260" x2="260" y2="260" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <line x1="20" y1="300" x2="260" y2="300" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <line x1="20" y1="340" x2="260" y2="340" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <line x1="20" y1="380" x2="260" y2="380" stroke="#b09070" stroke-width="0.3" opacity="0.5"/>
+    <!-- Ribbed hem -->
+    <rect x="20" y="400" width="240" height="10" rx="1" fill="#a88868" stroke="#a08868" stroke-width="0.5"/>
+    <!-- Sleeve left -->
+    <path d="M25 60 L-15 110 L-15 145 L25 125" fill="#b08e70" stroke="#a08868" stroke-width="1"/>
+    <!-- Sleeve right -->
+    <path d="M250 60 L285 110 L285 145 L255 125" fill="#b08e70" stroke="#a08868" stroke-width="1"/>
+  </g>
+</svg>

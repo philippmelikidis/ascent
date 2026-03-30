@@ -1,0 +1,94 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ascent_products
+      MYSQL_USER: ascent
+      MYSQL_PASSWORD: ascent_dev_2024
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  product-service-1:
+    build: ./services/product-service
+    environment:
+      PORT: "5001"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: ascent
+      MYSQL_PASSWORD: ascent_dev_2024
+      MYSQL_DATABASE: ascent_products
+      INSTANCE_ID: "product-1"
+    ports:
+      - "5001:5001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  product-service-2:
+    build: ./services/product-service
+    environment:
+      PORT: "5002"
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: ascent
+      MYSQL_PASSWORD: ascent_dev_2024
+      MYSQL_DATABASE: ascent_products
+      INSTANCE_ID: "product-2"
+    ports:
+      - "5002:5002"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  cart-service:
+    build: ./services/cart-service
+    environment:
+      PORT: "6060"
+      INSTANCE_ID: "cart-1"
+    ports:
+      - "6060:6060"
+
+  product-lb:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/product-lb.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "5080:5080"
+    depends_on:
+      - product-service-1
+      - product-service-2
+
+  web-shop:
+    build: ./services/web-shop
+    environment:
+      PORT: "4000"
+      PRODUCT_SERVICE_URL: http://product-lb:5080
+      CART_SERVICE_URL: http://cart-service:6060
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.0-flash}"
+      NODE_ENV: production
+    ports:
+      - "4000:4000"
+    depends_on:
+      - product-lb
+      - cart-service
+
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - web-shop
+
+volumes:
+  mysql_data:

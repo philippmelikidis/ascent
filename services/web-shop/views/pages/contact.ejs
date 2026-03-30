@@ -1,0 +1,80 @@
+<section class="section">
+    <div class="container">
+        <div class="contact-layout">
+            <div class="contact-info">
+                <h1 class="page-title">Contact</h1>
+                <p class="contact-lead">
+                    For inquiries about our collections, custom orders, or studio visits,
+                    please get in touch using the form below.
+                </p>
+
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <h3>Email</h3>
+                        <p>studio@ascent.co</p>
+                    </div>
+                    <div class="contact-detail">
+                        <h3>Location</h3>
+                        <p>Berlin, Germany</p>
+                    </div>
+                    <div class="contact-detail">
+                        <h3>Hours</h3>
+                        <p>Mon–Fri, 10:00–18:00 CET</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <% if (submitted) { %>
+                    <div class="success-message">
+                        <h2>Thank you</h2>
+                        <p>Your message has been received. We will respond within two business days.</p>
+                        <a href="/" class="btn btn-secondary">Back to home</a>
+                    </div>
+                    <% } else { %>
+                        <form action="/contact" method="POST" class="contact-form" novalidate>
+                            <div class="form-group<%= errors.name ? ' has-error' : '' %>">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" value="<%= values.name || '' %>" required
+                                    autocomplete="name">
+                                <% if (errors.name) { %>
+                                    <span class="form-error">
+                                        <%= errors.name %>
+                                    </span>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group<%= errors.email ? ' has-error' : '' %>">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" value="<%= values.email || '' %>" required
+                                    autocomplete="email">
+                                <% if (errors.email) { %>
+                                    <span class="form-error">
+                                        <%= errors.email %>
+                                    </span>
+                                    <% } %>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Subject <span class="optional">(optional)</span></label>
+                                <input type="text" id="subject" name="subject" value="<%= values.subject || '' %>">
+                            </div>
+
+                            <div class="form-group<%= errors.message ? ' has-error' : '' %>">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="6"
+                                    required><%= values.message || '' %></textarea>
+                                <% if (errors.message) { %>
+                                    <span class="form-error">
+                                        <%= errors.message %>
+                                    </span>
+                                    <% } %>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Send message</button>
+                        </form>
+                        <% } %>
+            </div>
+        </div>
+    </div>
+</section>
