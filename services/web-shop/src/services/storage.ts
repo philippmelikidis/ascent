@@ -72,9 +72,24 @@ async function objectExists(key: string): Promise<boolean> {
     }
 }
 
+/** Lists every object key currently stored in the bucket. */
+async function listObjectKeys(): Promise<string[]> {
+    return new Promise((resolve, reject) => {
+        const keys: string[] = [];
+        const stream = client.listObjectsV2(BUCKET, '', true);
+        stream.on('data', (obj: { name?: string }) => {
+            if (obj.name) keys.push(obj.name);
+        });
+        stream.on('error', reject);
+        stream.on('end', () => resolve(keys));
+    });
+}
+
 /**
- * Ensures the bucket exists and seeds it (once) with the local image assets.
- * Safe to run on every startup: existing objects are left untouched.
+ * Ensures the bucket exists and synchronises it with the local image assets:
+ * new files are uploaded, and stale objects (e.g. from an earlier run) are
+ * removed so the bucket always matches exactly what ships in the repo.
+ * Idempotent and safe to run on every startup.
  */
 export async function ensureBucketSeeded(imagesDir: string): Promise<void> {
     const exists = await client.bucketExists(BUCKET).catch(() => false);
@@ -87,9 +102,11 @@ export async function ensureBucketSeeded(imagesDir: string): Promise<void> {
     let skipped = 0;
 
     const files = await listFiles(imagesDir);
+    const localKeys = new Set<string>();
     for (const file of files) {
         // Key mirrors the path under public/images, e.g. "products/oversized-tee.png".
         const key = path.relative(imagesDir, file).split(path.sep).join('/');
+        localKeys.add(key);
         if (await objectExists(key)) {
             skipped++;
             continue;
@@ -102,7 +119,18 @@ export async function ensureBucketSeeded(imagesDir: string): Promise<void> {
         uploaded++;
     }
 
-    console.log(`[web-shop] MinIO assets ready (uploaded ${uploaded}, already present ${skipped})`);
+    // Prune objects that are no longer part of the shipped assets.
+    let removed = 0;
+    for (const key of await listObjectKeys()) {
+        if (!localKeys.has(key)) {
+            await client.removeObject(BUCKET, key);
+            removed++;
+        }
+    }
+
+    console.log(
+        `[web-shop] MinIO assets synced (uploaded ${uploaded}, present ${skipped}, pruned ${removed})`
+    );
 }
 
 /**

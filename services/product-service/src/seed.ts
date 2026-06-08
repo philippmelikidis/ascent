@@ -117,7 +117,6 @@ const products: SeedProduct[] = [
             textPlacements: [
                 { value: 'left-chest', label: 'Left chest' },
                 { value: 'center-front', label: 'Center front' },
-                { value: 'sleeve', label: 'Sleeve' },
             ],
             previewText: 'ASCENT',
         },

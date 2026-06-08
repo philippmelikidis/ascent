@@ -33,8 +33,13 @@
                             allowfullscreen></iframe>
                     </div>
                     <div class="video-card-copy">
-                        <h3><%= video.title %></h3>
+                        <h3>
+                            <a href="https://www.youtube.com/watch?v=<%= video.embedId %>" target="_blank"
+                                rel="noopener noreferrer"><%= video.title %></a>
+                        </h3>
                         <p><%= video.caption %></p>
+                        <a class="video-link" href="https://www.youtube.com/watch?v=<%= video.embedId %>"
+                            target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
                     </div>
                 </article>
                 <% }); %>

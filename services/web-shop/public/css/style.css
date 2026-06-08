@@ -809,8 +809,8 @@ input, select, textarea {
 .configurator-text {
   position: absolute;
   color: var(--config-ink);
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   pointer-events: none;
@@ -826,12 +826,6 @@ input, select, textarea {
   top: 46%;
   left: 50%;
   transform: translate(-50%, -50%);
-}
-
-.placement-sleeve {
-  top: 58%;
-  left: 76%;
-  transform: translate(-50%, -50%) rotate(-8deg);
 }
 
 .configurator-summary {
@@ -1695,4 +1689,24 @@ input, select, textarea {
     background: #e8e6df;
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
+}
+
+/* Process Films — clickable links */
+.video-card-copy h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.video-card-copy h3 a:hover {
+  text-decoration: underline;
+}
+.video-link {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+.video-link:hover {
+  color: var(--color-text);
+  text-decoration: underline;
 }

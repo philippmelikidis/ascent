@@ -41,19 +41,19 @@ export const impressionImages: ImpressionImage[] = [
 
 export const impressionVideos: ImpressionVideo[] = [
     {
-        title: 'Fashion Portfolio Process',
-        caption: 'Concept building and development workflow from sketch to collection framing.',
-        embedId: 'I4XgPNdBdeM',
+        title: 'Knitwear Production',
+        caption: 'Inside a knitting factory: yarn, panel knitting, linking, and finishing a sweater.',
+        embedId: 'igtDOoKale8',
     },
     {
-        title: 'Research and Design Direction',
-        caption: 'A concise breakdown of translating inspiration into a focused fashion concept.',
-        embedId: 'n3rCHvldW7Y',
+        title: 'Garment Manufacturing',
+        caption: 'A full factory walkthrough from fabric laying and cutting to sewing and finishing.',
+        embedId: 'WypyTb-Rw-k',
     },
     {
-        title: 'Collection Development Notes',
-        caption: 'A process-led look at building a coherent garment story and visual language.',
-        embedId: 'kn7e75j0N50',
+        title: 'Cut & Sew Process',
+        caption: 'The manufacturing process of a polo shirt on a modern garment production line.',
+        embedId: 'kuwfg34ZMyM',
     },
 ];
 
