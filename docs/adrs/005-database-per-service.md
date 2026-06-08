@@ -12,8 +12,8 @@ In a microservice architecture, services can share a single database or each ser
 Each service manages its own data store independently:
 
 - **Product Information Service** → MySQL database (`ascent_products`)
-- **Shopping Cart Service** → In-memory storage (no external database)
-- **Web Shop Backend** → No data store (stateless orchestrator)
+- **Shopping Cart Service** → Redis store (cart state only; see ADR-007)
+- **Web Shop Backend** → No data store (stateless orchestrator); image assets in MinIO (see ADR-008)
 
 No service directly accesses another service's data store. All data access crosses service boundaries exclusively through REST APIs.
 

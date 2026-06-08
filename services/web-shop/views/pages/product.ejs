@@ -11,18 +11,28 @@
         <div class="product-detail">
             <div class="product-detail-image">
                 <% if (product.configuratorOptions) { %>
+                    <%
+                        var cfg = product.configuratorOptions;
+                        function configInk(hex) {
+                            var h = (hex || '#1e1e1e').replace('#', '');
+                            if (h.length !== 6) return '#ffffff';
+                            var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+                            return ((r * 299 + g * 587 + b * 114) / 1000) > 160 ? '#1f2022' : '#ffffff';
+                        }
+                        var c0 = cfg.colors[0];
+                    %>
                     <div class="configurator-stage" data-configurator-root>
-                        <div class="configurator-garment" data-configurator-garment
-                            style="--config-color: <%= product.configuratorOptions.colors[0].swatch || '#1e1e1e' %>;">
-                            <div class="configurator-graphic graphic-<%= product.configuratorOptions.graphics[0].value %>"
-                                data-configurator-graphic></div>
-                            <div class="configurator-text placement-<%= product.configuratorOptions.textPlacements[0].value %>"
-                                data-configurator-text><%= product.configuratorOptions.previewText %></div>
+                        <div class="configurator-photo-wrap" data-configurator-garment
+                            style="--config-ink: <%= configInk(c0.swatch) %>;">
+                            <img class="configurator-photo" data-configurator-photo
+                                src="<%= c0.image || product.image %>" alt="<%= product.name %> – <%= c0.label %>">
+                            <div class="configurator-graphic graphic-<%= cfg.graphics[0].value %>" data-configurator-graphic></div>
+                            <div class="configurator-text placement-<%= cfg.textPlacements[0].value %>" data-configurator-text><%= cfg.previewText %></div>
                         </div>
                         <div class="configurator-summary">
-                            <span data-configurator-color-label><%= product.configuratorOptions.colors[0].label %></span>
-                            <span data-configurator-graphic-label><%= product.configuratorOptions.graphics[0].label %></span>
-                            <span data-configurator-placement-label><%= product.configuratorOptions.textPlacements[0].label %></span>
+                            <span data-configurator-color-label><%= c0.label %></span>
+                            <span data-configurator-graphic-label><%= cfg.graphics[0].label %></span>
+                            <span data-configurator-placement-label><%= cfg.textPlacements[0].label %></span>
                         </div>
                     </div>
                     <% } else { %>
@@ -57,7 +67,8 @@
                                     <label class="color-option">
                                         <input type="radio" name="color" value="<%= color.value %>"
                                             data-configurator-control="color" data-label="<%= color.label %>"
-                                            data-swatch="<%= color.swatch || '#e0e0e0' %>" <%=index===0 ? 'checked' : ''
+                                            data-swatch="<%= color.swatch || '#e0e0e0' %>"
+                                            data-image="<%= color.image || product.image %>" <%=index===0 ? 'checked' : ''
                                             %>>
                                         <span class="color-option-swatch" style="--swatch:<%= color.swatch || '#e0e0e0' %>"></span>
                                         <em><%= color.label %></em>

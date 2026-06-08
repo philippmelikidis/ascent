@@ -10,7 +10,7 @@ The Product Information Service and Shopping Cart Service handle workloads that 
 ## Decision
 
 - The **Product Information Service** is deployed as two instances behind an NGINX load balancer using a least-connections algorithm. This demonstrates horizontal scaling.
-- The **Shopping Cart Service** is designed to be stateless per request (carts are keyed by session ID), making it horizontally scalable. In the local Docker Compose setup, a single instance is deployed; in production, it would sit behind an AWS ALB with auto-scaling.
+- The **Shopping Cart Service** is fully stateless — carts are persisted in Redis (see ADR-007), not in service memory. It runs as a single instance locally, but because it holds no state it can be scaled horizontally behind a load balancer (or an AWS ALB with auto-scaling) exactly like the Product Service.
 - **NGINX** serves as the load balancer locally, mapping to the role of the AWS Application Load Balancer in production.
 
 ## Rationale
@@ -22,7 +22,7 @@ The Product Information Service and Shopping Cart Service handle workloads that 
 ## Consequences
 
 - The Product Service instances share the same MySQL database; the database could become a bottleneck under extreme load. This is acceptable for this scope and could be addressed with read replicas.
-- The Cart Service uses in-memory storage, so carts are pinned to a single instance. In a multi-instance production setup, a shared store (e.g., Redis) would be needed.
+- The Cart Service uses Redis as an external store, which becomes the consistency point for cart state. Redis is the prerequisite that lets the cart scale horizontally when needed (see ADR-007).
 
 ## Alternatives Considered
 

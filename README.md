@@ -1,45 +1,51 @@
 # ascent
 
-A minimalist fashion brand web application built with a microservice architecture.
+A Cloud-Native web application for a fictional **fashion design studio**, built with a microservice architecture. Project topic: *Fashion Design Studio* (Cloud-based Web Application Development, HHZ / Hochschule Reutlingen).
 
 ## Implemented Features
 
-- Curated product catalogue backed by the Product Information Service
-- Fashion configurator for customizable hoodies and pullovers with cart persistence
-- Garment care sub-shop using the shared product and cart flow
-- Impression / inspiration page with lazy-loaded gallery imagery and embedded YouTube process videos
-- Community gallery with seeded user-created designs
-- Basic address-based checkout flow with order confirmation
-- Google Gemini powered AI Outfit Designer in the SSR web app
+- Graphical fashion **configurator** (customizable hoodies and pullovers) with cart persistence and a rudimentary address-based **order** flow
+- **Care-products shop** (Pflegemittel) using the shared product and cart flow, with shopping cart and checkout
+- **Impressions** page with lazy-loaded gallery imagery and embedded YouTube process videos
+- **Community** gallery with seeded user-created designs
+- **AI Outfit Designer** powered by Google Gemini (with a graceful demo-mode fallback when no API key is set)
 
 ## Architecture
 
 ```
-Browser → NGINX (3000) → Web Shop Backend (4000) → Product Service (5080, load-balanced)
-                                                  → Cart Service (6060)
-                                                  → MySQL (3306)
+Browser
+  → NGINX reverse proxy (:3000)
+    → Web Shop Backend — Express + EJS SSR (:4000)
+        → Product LB (NGINX :5080) → Product Service ×2 (:5001/:5002) → MySQL (:3306)
+        → Cart Service (:6060, stateless) → Redis (:6379)
+        → MinIO object storage (:9000)  [image assets, streamed via /images]
+        ⇢ Google Gemini (external, AI feature)
 ```
 
 **Services:**
 
 | Service | Port | Description |
 |---------|------|-------------|
-| NGINX | 3000 | Entry point / reverse proxy |
+| NGINX | 3000 | Public entry point / reverse proxy |
 | Web Shop Backend | 4000 | Express + EJS server-side rendering |
-| Product Service LB | 5080 | NGINX load balancer for product instances |
+| Product LB | 5080 | NGINX load balancer for product instances |
 | Product Service | 5001, 5002 | Product catalogue REST API (2 instances) |
-| Cart Service | 6060 | Shopping cart REST API |
-| MySQL | 3306 | Product database |
+| Cart Service | 6060 | Shopping cart REST API (stateless, Redis-backed) |
+| MySQL | 3306 | Product Information database |
+| Redis | 6379 | Shopping cart store |
+| MinIO | 9000 / 9001 | S3-compatible object storage (API / console) |
 
-See [docs/architecture.md](docs/architecture.md) for detailed architecture documentation, Mermaid diagrams, and component descriptions.
+The submission-ready architecture description (Logical System Architecture, Component Descriptions, ADRs, DDRs) is **`Architekturbeschreibung_ascent.pdf`** in the project root. See also [docs/architecture.md](docs/architecture.md) for the developer-facing companion with Mermaid diagrams.
 
 ## Tech Stack
 
-- **Runtime:** Node.js 20, TypeScript
-- **Web framework:** Express 4
-- **Templating:** EJS (server-side rendering)
+- **Frontend:** HTML, CSS, vanilla JavaScript, EJS (server-side rendering)
+- **Backend:** Node.js 20, TypeScript, Express 4
 - **Database:** MySQL 8 (via mysql2)
-- **Load balancing:** NGINX
+- **Cart store:** Redis 7
+- **Object storage:** MinIO (S3-compatible)
+- **Load balancing / proxy:** NGINX
+- **AI:** Google Gemini
 - **Containerisation:** Docker, Docker Compose
 
 ## Prerequisites
@@ -50,32 +56,43 @@ See [docs/architecture.md](docs/architecture.md) for detailed architecture docum
 ## Quick Start (Docker)
 
 ```bash
-# Clone and start all services
 cd ascent
 docker compose up --build
+```
 
-# The site is available at http://localhost:3000
+That's it. The entire system — including MySQL, Redis and MinIO — starts with a single command:
 
-# Seed or refresh the product database
-docker compose exec product-service-1 node dist/seed.js
+- The site is available at **http://localhost:3000**
+- The MinIO console is at **http://localhost:9001** (user `minioadmin`, password `minioadmin`)
+
+No manual steps are required: the Product Service **automatically initialises the schema and seeds the catalogue** on startup, and the Web Shop Backend **automatically uploads image assets into MinIO** on startup. Both operations are idempotent.
+
+### Enabling the AI feature (optional)
+
+The AI Outfit Designer works without a key (demo mode). To enable live generation, provide a Google Gemini API key:
+
+```bash
+echo "GEMINI_API_KEY=your_key_here" > .env
+docker compose up --build
 ```
 
 ## Local Development (without Docker)
 
-If you prefer to run services directly:
+If you prefer to run services directly, start the three backing services first (e.g. via Docker), then run each Node service.
 
-### 1. Start MySQL
+### 1. Start backing services
 
 ```bash
-# Using Docker for just MySQL
-docker run -d \
-  --name ascent-mysql \
-  -e MYSQL_ROOT_PASSWORD=root \
-  -e MYSQL_DATABASE=ascent_products \
-  -e MYSQL_USER=ascent \
-  -e MYSQL_PASSWORD=ascent_dev_2024 \
-  -p 3306:3306 \
-  mysql:8.0
+docker run -d --name ascent-mysql \
+  -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=ascent_products \
+  -e MYSQL_USER=ascent -e MYSQL_PASSWORD=ascent_dev_2024 \
+  -p 3306:3306 mysql:8.0
+
+docker run -d --name ascent-redis -p 6379:6379 redis:7-alpine
+
+docker run -d --name ascent-minio -p 9000:9000 -p 9001:9001 \
+  -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin \
+  minio/minio server /data --console-address ":9001"
 ```
 
 ### 2. Install dependencies
@@ -88,61 +105,61 @@ cd services/web-shop && npm install && cd ../..
 
 ### 3. Start services
 
-Open three terminal windows:
+Open three terminals (set the connection env vars to `localhost`):
 
 ```bash
 # Terminal 1: Product Service
 cd services/product-service
-npm run dev
+MYSQL_HOST=localhost npm run dev
 
 # Terminal 2: Cart Service
 cd services/cart-service
-npm run dev
+REDIS_URL=redis://localhost:6379 npm run dev
 
 # Terminal 3: Web Shop Backend
 cd services/web-shop
-npm run dev
+MINIO_ENDPOINT=localhost PRODUCT_SERVICE_URL=http://localhost:5001 \
+  CART_SERVICE_URL=http://localhost:6060 npm run dev
 ```
 
-### 4. Seed the database
-
-```bash
-cd services/product-service
-npm run seed
-```
-
-Visit http://localhost:4000 to see the site.
+Visit http://localhost:4000.
 
 ## Environment Variables
 
-See [.env.example](.env.example) for all configuration options. Key variables:
+See [.env.example](.env.example) for all options. `docker compose up` works **without** a `.env`; every value has a default baked into `docker-compose.yml`.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PORT` | varies | Service port |
-| `MYSQL_HOST` | localhost | MySQL host |
+| `MYSQL_HOST` | mysql | MySQL host |
 | `MYSQL_DATABASE` | ascent_products | Database name |
-| `PRODUCT_SERVICE_URL` | http://localhost:5001 | Product Service URL |
-| `CART_SERVICE_URL` | http://localhost:6060 | Cart Service URL |
-| `GEMINI_API_KEY` | empty | Google Gemini API key for the AI Outfit Designer |
-| `GEMINI_MODEL` | gemini-2.0-flash | Gemini model used by the AI Outfit Designer |
+| `REDIS_URL` | redis://redis:6379 | Redis connection URL (cart store) |
+| `CART_TTL_SECONDS` | 604800 | Cart expiry (seconds) |
+| `MINIO_ENDPOINT` | minio | MinIO host |
+| `MINIO_PORT` | 9000 | MinIO S3 API port |
+| `MINIO_ACCESS_KEY` / `MINIO_SECRET_KEY` | minioadmin | MinIO credentials |
+| `MINIO_BUCKET` | ascent-assets | Bucket for image assets |
+| `PRODUCT_SERVICE_URL` | http://product-lb:5080 | Product Service (via LB) |
+| `CART_SERVICE_URL` | http://cart-service:6060 | Cart Service |
+| `GEMINI_API_KEY` | empty | Google Gemini API key (AI feature) |
+| `GEMINI_MODEL` | gemini-2.0-flash | Gemini model |
 
 ## Project Structure
 
 ```
 ascent/
-├── docker-compose.yml          # Full local stack
-├── nginx/nginx.conf            # Reverse proxy + LB config
+├── Architekturbeschreibung_ascent.pdf  # Architecture description (submission)
+├── docker-compose.yml                  # Full local stack (one-command startup)
+├── nginx/                              # Reverse proxy + product/cart LB configs
 ├── services/
-│   ├── product-service/        # Product Information Microservice
-│   ├── cart-service/           # Shopping Cart Microservice
-│   └── web-shop/               # Web Shop Backend (SSR)
-│       ├── views/              # EJS templates
-│       ├── public/             # CSS, JS, images
-│       └── src/                # TypeScript source
+│   ├── product-service/                # Product Information Microservice (MySQL)
+│   ├── cart-service/                   # Shopping Cart Microservice (Redis)
+│   └── web-shop/                       # Web Shop Backend (SSR, MinIO, Gemini)
+│       ├── views/                      # EJS templates
+│       ├── public/                     # CSS, JS, seed images
+│       └── src/                        # TypeScript source
 ├── docs/
-│   ├── architecture.md         # Architecture documentation + diagrams
-│   └── adrs/                   # Architecture Decision Records
+│   ├── architecture.md                 # Architecture documentation + diagrams
+│   └── adrs/                           # Architecture Decision Records
 └── .env.example
 ```
 
@@ -156,24 +173,5 @@ ascent/
 | [004](docs/adrs/004-mysql-product-database.md) | MySQL for Product Information Service |
 | [005](docs/adrs/005-database-per-service.md) | Database-per-Service Pattern |
 | [006](docs/adrs/006-deployment-strategy.md) | Deployment on AWS Elastic Beanstalk |
-
-## Production Deployment (AWS)
-
-See [DDR-006](docs/adrs/006-deployment-strategy.md) for the full deployment architecture.
-
-**Summary:**
-
-1. Provision an RDS MySQL 8 instance in a private subnet
-2. Create three Elastic Beanstalk environments (Docker platform):
-   - Web Shop Backend (single instance or load-balanced)
-   - Product Service (load-balanced with auto-scaling, min: 2)
-   - Cart Service (load-balanced with auto-scaling)
-3. Configure environment variables in each EB environment
-4. Set up an Application Load Balancer for the Web Shop as the public entry point
-5. Run the seed script against the RDS instance
-
-**Assumptions:**
-- AWS account with VPC already configured
-- Docker images pushed to ECR
-- RDS accessible from EB environments via security groups
-- HTTPS termination at the ALB level
+| [007](docs/adrs/007-redis-cart-store.md) | Redis as the Shopping Cart Store |
+| [008](docs/adrs/008-minio-object-storage.md) | MinIO Object Storage for Binary Assets |

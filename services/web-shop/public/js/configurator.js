@@ -6,19 +6,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const previewRoot = document.querySelector('[data-configurator-root]');
-    const garment = previewRoot?.querySelector('[data-configurator-garment]');
+    const wrap = previewRoot?.querySelector('[data-configurator-garment]');
+    const photo = previewRoot?.querySelector('[data-configurator-photo]');
     const graphic = previewRoot?.querySelector('[data-configurator-graphic]');
     const text = previewRoot?.querySelector('[data-configurator-text]');
     const colorLabel = previewRoot?.querySelector('[data-configurator-color-label]');
     const graphicLabel = previewRoot?.querySelector('[data-configurator-graphic-label]');
     const placementLabel = previewRoot?.querySelector('[data-configurator-placement-label]');
 
-    if (!previewRoot || !garment || !graphic || !text) {
+    if (!previewRoot || !wrap || !graphic || !text) {
         return;
     }
 
+    // Choose dark or light overlay ink depending on garment brightness so the
+    // text/graphic stays legible (e.g. dark text on a bone garment).
     const getContrastInk = (hex) => {
-        const normalized = hex.replace('#', '');
+        const normalized = (hex || '').replace('#', '');
 
         if (normalized.length !== 6) {
             return '#ffffff';
@@ -38,9 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const selectedPlacement = form.querySelector('input[name="textPlacement"]:checked');
 
         if (selectedColor instanceof HTMLInputElement) {
-            const swatch = selectedColor.dataset.swatch || '#1e1e1e';
-            garment.style.setProperty('--config-color', swatch);
-            garment.style.setProperty('--config-ink', getContrastInk(swatch));
+            // Swap the garment photo to the selected colour variant.
+            const image = selectedColor.dataset.image;
+            if (image && photo instanceof HTMLImageElement && photo.getAttribute('src') !== image) {
+                photo.src = image;
+            }
+            // Keep the overlay ink readable against the chosen colour.
+            wrap.style.setProperty('--config-ink', getContrastInk(selectedColor.dataset.swatch));
             if (colorLabel) {
                 colorLabel.textContent = selectedColor.dataset.label || selectedColor.value;
             }

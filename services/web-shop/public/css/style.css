@@ -739,136 +739,99 @@ input, select, textarea {
 }
 
 .configurator-stage {
-  aspect-ratio: 3 / 4;
   border: 1px solid var(--color-border);
   background:
-    radial-gradient(circle at top, rgba(0, 0, 0, 0.05), transparent 35%),
+    radial-gradient(circle at top, rgba(0, 0, 0, 0.04), transparent 40%),
     linear-gradient(180deg, var(--color-bg) 0%, var(--color-surface) 100%);
-  padding: var(--space-xl);
+  padding: var(--space-lg);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: var(--space-md);
 }
 
-.configurator-garment {
-  --config-color: #1e1e1e;
+/* Photo-based configurator preview: the selected colour photo with the chosen
+   graphic and text overlaid on the garment. --config-ink flips between dark and
+   light so the overlay stays legible on light (bone) or dark (ink) garments. */
+.configurator-photo-wrap {
   --config-ink: #ffffff;
   position: relative;
-  width: min(100%, 330px);
-  aspect-ratio: 0.84 / 1;
-  margin: auto;
-  background: var(--config-color);
-  border-radius: 34px 34px 26px 26px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.configurator-garment::before,
-.configurator-garment::after {
-  content: '';
-  position: absolute;
-  top: 96px;
-  width: 96px;
-  height: 210px;
-  background: var(--config-color);
-  border-radius: 24px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-.configurator-garment::before {
-  left: -66px;
-  transform: rotate(16deg);
-}
-
-.configurator-garment::after {
-  right: -66px;
-  transform: rotate(-16deg);
-}
-
-.configurator-garment:has(.placement-full-back) {
+  width: 100%;
+  border-radius: 6px;
   overflow: hidden;
+}
+
+.configurator-photo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .configurator-graphic {
   position: absolute;
-  inset: 22% 18% auto;
-  height: 28%;
-  opacity: 0.3;
+  top: 32%;
+  left: 50%;
+  width: 30%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  opacity: 0.9;
+  pointer-events: none;
 }
 
 .graphic-none {
   opacity: 0;
 }
 
-.graphic-line-grid {
-  background-image:
-    linear-gradient(var(--config-ink) 0 2px, transparent 2px 100%),
-    linear-gradient(90deg, var(--config-ink) 0 2px, transparent 2px 100%);
-  background-size: 48px 48px;
-}
-
-.graphic-monogram::before,
-.graphic-atelier-mark::before,
 .graphic-studio-type::before {
+  content: 'ASCENT';
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 2rem;
-  letter-spacing: 0.32em;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
   color: var(--config-ink);
-}
-
-.graphic-monogram::before {
-  content: 'A';
-  font-size: 4.25rem;
-  font-family: var(--font-serif);
-  letter-spacing: 0;
-  font-style: italic;
-}
-
-.graphic-atelier-mark::before {
-  content: 'ASC';
-}
-
-.graphic-studio-type::before {
-  content: 'ASCENT';
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .graphic-contour-lines {
   background:
-    radial-gradient(circle at 50% 50%, transparent 0 28%, var(--config-ink) 28% 30%, transparent 30% 45%, var(--config-ink) 45% 47%, transparent 47% 100%);
+    radial-gradient(circle at 50% 50%,
+      transparent 0 22%, var(--config-ink) 22% 25%,
+      transparent 25% 42%, var(--config-ink) 42% 45%,
+      transparent 45% 62%, var(--config-ink) 62% 65%,
+      transparent 65% 100%);
+  opacity: 0.8;
 }
 
 .configurator-text {
   position: absolute;
   color: var(--config-ink);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
 }
 
 .placement-left-chest {
-  top: 27%;
-  left: 20%;
+  top: 33%;
+  left: 41%;
+  transform: translate(-50%, -50%);
 }
 
 .placement-center-front {
-  top: 49%;
+  top: 46%;
   left: 50%;
   transform: translate(-50%, -50%);
-}
-
-.placement-full-back {
-  top: 48%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 1rem;
 }
 
 .placement-sleeve {
-  top: 52%;
-  right: -6%;
-  transform: rotate(90deg);
+  top: 58%;
+  left: 76%;
+  transform: translate(-50%, -50%) rotate(-8deg);
 }
 
 .configurator-summary {
@@ -1713,14 +1676,23 @@ input, select, textarea {
     flex-direction: column;
     gap: var(--space-lg);
   }
+}
 
-  .configurator-garment::before {
-    left: -42px;
-    width: 74px;
-  }
-
-  .configurator-garment::after {
-    right: -42px;
-    width: 74px;
-  }
+/* AI Outfit Designer — demo-mode notice (shown when no GEMINI_API_KEY is set) */
+.ai-notice {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d8d3c8;
+    border-left: 3px solid #1e1e1e;
+    background: #f6f4ef;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #2a2a2a;
+}
+.ai-notice code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #e8e6df;
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
 }

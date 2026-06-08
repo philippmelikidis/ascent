@@ -5,7 +5,9 @@ import morgan from 'morgan';
 import expressLayouts from 'express-ejs-layouts';
 import { config } from './config';
 import { errorHandler } from './middleware/errorHandler';
+import { ensureBucketSeeded, waitForMinio } from './services/storage';
 
+import mediaRoutes from './routes/media';
 import homeRoutes from './routes/home';
 import shopRoutes from './routes/shop';
 import productRoutes from './routes/product';
@@ -31,7 +33,11 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(morgan('short'));
 
-// Static files
+// Image assets are served from MinIO. This must be registered BEFORE the
+// static middleware so MinIO is the primary source; static acts as a fallback.
+app.use(mediaRoutes);
+
+// Static files (CSS, JS, and image fallback)
 app.use(express.static(path.join(__dirname, '../public')));
 
 // Health check
@@ -68,6 +74,19 @@ app.use((req, res) => {
 // Error handler
 app.use(errorHandler);
 
-app.listen(config.port, () => {
-    console.log(`[web-shop] Server running on port ${config.port}`);
-});
+async function start() {
+    // Initialise MinIO object storage. The app still starts if MinIO is
+    // temporarily unavailable — the /images route falls back to bundled assets.
+    try {
+        await waitForMinio();
+        await ensureBucketSeeded(path.join(__dirname, '../public/images'));
+    } catch (err) {
+        console.error('[web-shop] MinIO initialisation failed, falling back to local images:', err);
+    }
+
+    app.listen(config.port, () => {
+        console.log(`[web-shop] Server running on port ${config.port}`);
+    });
+}
+
+start();

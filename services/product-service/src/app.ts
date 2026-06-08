@@ -37,12 +37,11 @@ async function start() {
         try {
             const [lockResult] = await conn.execute<RowDataPacket[]>('SELECT GET_LOCK("ascent_seed", 10) AS acquired');
             if (Number(lockResult[0]?.acquired) === 1) {
-                const [rows] = await conn.execute<RowDataPacket[]>('SELECT COUNT(*) AS count FROM products');
-                const count = Number(rows[0]?.count || 0);
-                if (count === 0) {
-                    console.log(`[${config.instanceId}] No products found, seeding database...`);
-                    await seedProducts();
-                }
+                // Always synchronise the catalogue with the seed file (idempotent
+                // upsert + prune), so product changes take effect on restart
+                // without needing to wipe the MySQL volume.
+                console.log(`[${config.instanceId}] Synchronising product catalogue...`);
+                await seedProducts();
                 await conn.execute('SELECT RELEASE_LOCK("ascent_seed")');
             }
         } finally {

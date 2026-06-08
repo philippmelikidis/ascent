@@ -59,26 +59,6 @@ const products: SeedProduct[] = [
         sizes: ['XS', 'S', 'M', 'L', 'XL'],
         image: '/images/products/boxy-hoodie.png',
         featured: false,
-        configuratorOptions: {
-            colors: [
-                { value: 'obsidian', label: 'Obsidian', swatch: '#1e1e1e' },
-                { value: 'chalk', label: 'Chalk', swatch: '#e8e6df' },
-                { value: 'stone', label: 'Stone', swatch: '#b7b0a6' },
-                { value: 'forest', label: 'Forest', swatch: '#4a5a4b' },
-            ],
-            graphics: [
-                { value: 'line-grid', label: 'Line Grid' },
-                { value: 'monogram', label: 'Monogram' },
-                { value: 'atelier-mark', label: 'Atelier Mark' },
-                { value: 'none', label: 'No Print' },
-            ],
-            textPlacements: [
-                { value: 'left-chest', label: 'Left chest' },
-                { value: 'center-front', label: 'Center front' },
-                { value: 'full-back', label: 'Full back' },
-            ],
-            previewText: 'ASCENT',
-        },
     },
     {
         name: 'Technical Shell Vest',
@@ -103,17 +83,6 @@ const products: SeedProduct[] = [
         featured: false,
     },
     {
-        name: 'Pleated Midi Skirt',
-        slug: 'pleated-midi-skirt',
-        category: 'bottoms',
-        price: 145,
-        description: 'Knife-pleated midi skirt in matte crepe. Sits at the natural waist with a concealed side zip. Fluid movement and clean finish.',
-        details: '100% polyester crepe. Concealed side zip. Lined. Mid-calf length. Dry clean recommended.',
-        sizes: ['XS', 'S', 'M', 'L'],
-        image: '/images/products/pleated-skirt.png',
-        featured: false,
-    },
-    {
         name: 'Relaxed Linen Shirt',
         slug: 'relaxed-linen-shirt',
         category: 'tops',
@@ -132,13 +101,13 @@ const products: SeedProduct[] = [
         description: 'Dense brushed-fleece pullover with a softly structured drape. Designed for custom graphic placement with a refined studio finish.',
         details: '420gsm brushed cotton fleece. Relaxed fit. Ribbed trims. Soft brushed interior. Made for custom studio treatments.',
         sizes: ['XS', 'S', 'M', 'L', 'XL'],
-        image: '/images/products/architect-pullover.png',
+        image: '/images/products/architect-pullover-ink.png',
         featured: true,
         configuratorOptions: {
             colors: [
-                { value: 'ink', label: 'Ink', swatch: '#212226' },
-                { value: 'bone', label: 'Bone', swatch: '#efece3' },
-                { value: 'taupe', label: 'Taupe', swatch: '#978878' },
+                { value: 'ink', label: 'Ink', swatch: '#212226', image: '/images/products/architect-pullover-ink.png' },
+                { value: 'bone', label: 'Bone', swatch: '#efece3', image: '/images/products/architect-pullover-bone.png' },
+                { value: 'taupe', label: 'Taupe', swatch: '#978878', image: '/images/products/architect-pullover-taupe.png' },
             ],
             graphics: [
                 { value: 'studio-type', label: 'Studio Type' },
@@ -275,7 +244,16 @@ export async function seedProducts(): Promise<void> {
         );
     }
 
-    console.log(`Seeded ${products.length} products`);
+    // Prune products that are no longer part of the seed so the catalogue
+    // always matches this file (handles removed products without a volume wipe).
+    const slugs = products.map(p => p.slug);
+    const placeholders = slugs.map(() => '?').join(', ');
+    await pool.execute(
+        `DELETE FROM products WHERE slug NOT IN (${placeholders})`,
+        slugs
+    );
+
+    console.log(`Seeded/synchronised ${products.length} products`);
 }
 
 // Run as standalone script when executed directly

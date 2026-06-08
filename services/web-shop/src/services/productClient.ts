@@ -4,6 +4,7 @@ export interface ProductOption {
     value: string;
     label: string;
     swatch?: string;
+    image?: string;
 }
 
 export interface ProductConfigurator {

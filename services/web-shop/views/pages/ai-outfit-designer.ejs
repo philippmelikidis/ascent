@@ -6,6 +6,14 @@
             <p class="page-lead">Describe a mood, silhouette, or garment direction and let Gemini return a concise studio-ready concept.</p>
         </div>
 
+        <% if (typeof aiConfigured !== 'undefined' && !aiConfigured) { %>
+            <div class="ai-notice">
+                <strong>Demo mode.</strong> The AI Outfit Designer is powered by Google Gemini.
+                To enable live generation, set a <code>GEMINI_API_KEY</code> in your environment
+                and restart the stack. Until then this page stays available but generation is disabled.
+            </div>
+        <% } %>
+
         <div class="ai-layout">
             <form action="/ai-outfit-designer" method="POST" class="ai-form">
                 <div class="form-group<%= error ? ' has-error' : '' %>">

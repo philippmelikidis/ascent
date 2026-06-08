@@ -1,8 +1,11 @@
 import { Router } from 'express';
+import { config } from '../config';
 import { getCartCount } from '../services/cartClient';
 import { GeminiDesignResult, generateOutfitDesign } from '../services/geminiClient';
 
 const router = Router();
+
+const aiConfigured = (): boolean => Boolean(config.geminiApiKey);
 
 router.get('/ai-outfit-designer', async (req, res, next) => {
     try {
@@ -16,6 +19,7 @@ router.get('/ai-outfit-designer', async (req, res, next) => {
             result: null as GeminiDesignResult | null,
             error: '',
             prompt: '',
+            aiConfigured: aiConfigured(),
         });
     } catch (err) {
         next(err);
@@ -36,6 +40,7 @@ router.post('/ai-outfit-designer', async (req, res, next) => {
                 result: null,
                 error: 'Enter a prompt to generate a concept.',
                 prompt,
+                aiConfigured: aiConfigured(),
             });
             return;
         }
@@ -50,6 +55,7 @@ router.post('/ai-outfit-designer', async (req, res, next) => {
                 result,
                 error: '',
                 prompt,
+                aiConfigured: aiConfigured(),
             });
         } catch (error) {
             res.render('pages/ai-outfit-designer', {
@@ -59,6 +65,7 @@ router.post('/ai-outfit-designer', async (req, res, next) => {
                 result: null,
                 error: error instanceof Error ? error.message : 'Unable to generate a concept right now.',
                 prompt,
+                aiConfigured: aiConfigured(),
             });
         }
     } catch (err) {
